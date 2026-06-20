@@ -1,0 +1,1 @@
+import{a as e}from"./ArticleEdit-Cw8wYxxa.js";export{e as markdown};

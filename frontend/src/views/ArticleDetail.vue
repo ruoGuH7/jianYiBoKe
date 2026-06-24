@@ -2,6 +2,9 @@
   <div class="article-detail">
     <el-card v-loading="loading">
       <div v-if="article">
+        <div class="cover-image-wrapper" v-if="article.coverImage">
+          <img :src="article.coverImage" class="cover-image" />
+        </div>
         <h1 class="title">{{ article.title }}</h1>
         <div class="meta">
           <span>{{ article.nickname || article.username }}</span>
@@ -88,6 +91,17 @@ onMounted(() => {
 .article-detail {
   max-width: 860px;
   margin: 0 auto;
+}
+.cover-image-wrapper {
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cover-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  display: block;
 }
 .title {
   font-size: 28px;

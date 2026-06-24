@@ -22,21 +22,20 @@
           <el-input v-model="form.summary" type="textarea" :rows="3" placeholder="文章摘要（可选）" maxlength="500" show-word-limit />
         </el-form-item>
         <el-form-item label="封面图">
-           <!-- <el-upload
-            class="avatar-upload"
-            action=""
-            :show-file-list="false"
-            :on-success="handleUploadSuccess"
-            :before-upload="handleUploadBefore" 
-           >
-          <img v-if="form.coverImage" :src="form.coverImage" class="avatar" />
-          <el-icon v-else class="avatar-uploader-icon"><Pius/></el-icon>
-          </el-upload> -->
-          <el-upload>
-            <img v-if="form.coverImage" :src="form.coverImage" class="avatar" />
-            <el-icon v-else class="avatar-uploader-icon"><Pius/></el-icon>
-          </el-upload>
-          <el-input v-model="form.coverImage" placeholder="封面图URL（可选）" />
+          <div class="cover-upload">
+            <el-upload
+              class="avatar-uploader"
+              action="/api/upload/image"
+              :headers="uploadHeaders"
+              :show-file-list="false"
+              :on-success="handleUploadSuccess"
+              :before-upload="beforeUpload"
+            >
+              <img v-if="form.coverImage" :src="form.coverImage" class="avatar" />
+              <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
+            </el-upload>
+            <div class="cover-tip">点击上传封面图（支持 JPG/PNG，不超过 5MB）</div>
+          </div>
         </el-form-item>
         <el-form-item label="状态">
           <el-radio-group v-model="form.status">
@@ -62,18 +61,26 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useArticleStore } from '@/store/article'
+import { useAuthStore } from '@/store/auth'
 import { saveArticle, updateArticle, getArticleById } from '@/api/article'
-import { ElMessage, ElUpload } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import { Plus } from '@element-plus/icons-vue'
 import { MdEditor } from 'md-editor-v3'
 
 const route = useRoute()
 const router = useRouter()
 const articleStore = useArticleStore()
+const authStore = useAuthStore()
 const formRef = ref(null)
 const submitting = ref(false)
+
+// 上传请求头（携带 token）
+const uploadHeaders = computed(() => ({
+  Authorization: `Bearer ${authStore.token}`
+}))
 
 // Markdown 编辑器工具栏配置
 const toolbars = [
@@ -106,6 +113,32 @@ const form = reactive({
 const rules = {
   title: [{ required: true, message: '请输入标题', trigger: 'blur' }],
   content: [{ required: true, message: '请输入内容', trigger: 'blur' }]
+}
+
+// 上传成功回调
+function handleUploadSuccess(response) {
+  if (response.code === 200 && response.data?.url) {
+    form.coverImage = response.data.url
+    ElMessage.success('封面上传成功')
+  } else {
+    ElMessage.error(response.message || '上传失败')
+  }
+}
+
+// 上传前校验
+function beforeUpload(file) {
+  const isImage = file.type.startsWith('image/')
+  const isLt5M = file.size / 1024 / 1024 < 5
+
+  if (!isImage) {
+    ElMessage.error('只能上传图片文件')
+    return false
+  }
+  if (!isLt5M) {
+    ElMessage.error('图片大小不能超过 5MB')
+    return false
+  }
+  return true
 }
 
 async function submitForm() {
@@ -159,6 +192,41 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.cover-upload {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.avatar-uploader :deep(.el-upload) {
+  border: 1px dashed #d9d9d9;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 150px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.avatar-uploader :deep(.el-upload:hover) {
+  border-color: #409eff;
+}
+.avatar {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+.avatar-uploader-icon {
+  font-size: 28px;
+  color: #8c939d;
+}
+.cover-tip {
+  font-size: 12px;
+  color: #909399;
+  align-self: center;
+}
 .editor-form-item :deep(.md-editor) {
   border: 1px solid var(--el-border-color);
   border-radius: 4px;

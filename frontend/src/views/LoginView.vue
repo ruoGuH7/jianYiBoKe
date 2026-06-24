@@ -56,6 +56,8 @@ async function handleLogin() {
     const res = await authStore.doLogin(form)
     if (res.data.code === 200) {
       ElMessage.success('登录成功')
+      //存储当前登录人的对象
+      localStorage.setItem('user', JSON.stringify(res.data.data))
       const redirect = route.query.redirect || '/'
       router.push(redirect)
     } else {

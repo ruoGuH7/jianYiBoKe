@@ -77,8 +77,6 @@ const queryParams = reactive({
   categoryId: null
 })
 
-const categories=['primary', 'success', 'warning', 'info', 'danger', 'default']
-
 async function loadData() {
   try {
     const res = await getAdminArticlePage(queryParams)

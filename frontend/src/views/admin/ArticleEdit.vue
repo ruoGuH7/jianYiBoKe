@@ -22,6 +22,20 @@
           <el-input v-model="form.summary" type="textarea" :rows="3" placeholder="文章摘要（可选）" maxlength="500" show-word-limit />
         </el-form-item>
         <el-form-item label="封面图">
+           <!-- <el-upload
+            class="avatar-upload"
+            action=""
+            :show-file-list="false"
+            :on-success="handleUploadSuccess"
+            :before-upload="handleUploadBefore" 
+           >
+          <img v-if="form.coverImage" :src="form.coverImage" class="avatar" />
+          <el-icon v-else class="avatar-uploader-icon"><Pius/></el-icon>
+          </el-upload> -->
+          <el-upload>
+            <img v-if="form.coverImage" :src="form.coverImage" class="avatar" />
+            <el-icon v-else class="avatar-uploader-icon"><Pius/></el-icon>
+          </el-upload>
           <el-input v-model="form.coverImage" placeholder="封面图URL（可选）" />
         </el-form-item>
         <el-form-item label="状态">
@@ -52,7 +66,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useArticleStore } from '@/store/article'
 import { saveArticle, updateArticle, getArticleById } from '@/api/article'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElUpload } from 'element-plus'
 import { MdEditor } from 'md-editor-v3'
 
 const route = useRoute()

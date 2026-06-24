@@ -8,6 +8,7 @@ const request = axios.create({
   timeout: 15000
 })
 
+// axios请求拦截器
 request.interceptors.request.use(
   config => {
     const authStore = useAuthStore()
@@ -19,6 +20,7 @@ request.interceptors.request.use(
   error => Promise.reject(error)
 )
 
+// axios响应拦截器
 request.interceptors.response.use(
   response => response,
   error => {

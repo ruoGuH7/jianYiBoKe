@@ -10,11 +10,12 @@ spring:
 
 mybatis-plus:
   configuration:
-    map-underscore-to-camel-case: true
+    map-underscore-to-camel-case: true  #是否开启下划线和驼峰的映射
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     db-config:
       id-type: auto
+#      update-strategy: not_null#更新策略：只更新非空字段
 
 jwt:
   secret: MySecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong2024Blog

@@ -24,6 +24,7 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
+// 获取当前路由
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/store/auth'
 import { ElMessage } from 'element-plus'

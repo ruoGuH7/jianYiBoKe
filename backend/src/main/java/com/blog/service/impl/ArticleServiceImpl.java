@@ -93,7 +93,10 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         article.setTitle(dto.getTitle());
         article.setContent(dto.getContent());
         article.setSummary(dto.getSummary());
-        article.setCoverImage(dto.getCoverImage());
+        // 只在封面图有值时更新，避免空值覆盖已有图片
+        if (dto.getCoverImage() != null && !dto.getCoverImage().isBlank()) {
+            article.setCoverImage(dto.getCoverImage());
+        }
         article.setCategoryId(dto.getCategoryId());
         article.setStatus(dto.getStatus());
         updateById(article);

@@ -53,13 +53,14 @@ function handleLogout() {
   align-items: center;
   height: 60px;
   gap: 30px;
+  background: #99b7e1;
 }
 .logo {
   cursor: pointer;
 }
 .logo h1 {
   font-size: 22px;
-  color: #409EFF;
+  color: hsl(0, 15%, 6%);
 }
 .nav-links {
   flex: 1;

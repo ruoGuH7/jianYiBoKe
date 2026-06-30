@@ -213,6 +213,7 @@ onMounted(async () => {
   border-color: #409eff;
 }
 .avatar {
+  display: flex;
   width: 150px;
   height: 100px;
   object-fit: cover;

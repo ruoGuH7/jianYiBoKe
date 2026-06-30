@@ -98,8 +98,9 @@ onMounted(() => {
   overflow: hidden;
 }
 .cover-image {
+  display: flex;
   width: 100%;
-  max-height: 400px;
+  max-height: 550px;
   object-fit: cover;
   display: block;
 }

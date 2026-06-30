@@ -8,8 +8,10 @@ const routes = [
     path: '/',
     component: () => import('@/layouts/PublicLayout.vue'),
     children: [
-      { path: '', name: 'Home', component: () => import('@/views/HomeView.vue'), meta: { requiresAuth: true } },
-      { path: 'article/:id', name: 'ArticleDetail', component: () => import('@/views/ArticleDetail.vue'), meta: { requiresAuth: true } },
+      // { path: '', name: 'Home', component: () => import('@/views/HomeView.vue'), meta: { requiresAuth: true } },
+      // { path: 'article/:id', name: 'ArticleDetail', component: () => import('@/views/ArticleDetail.vue'), meta: { requiresAuth: true } },
+      { path: '', name: 'Home', component: () => import('@/views/HomeView.vue')},
+      { path: 'article/:id', name: 'ArticleDetail', component: () => import('@/views/ArticleDetail.vue') },
       { path: 'login', name: 'Login', component: () => import('@/views/LoginView.vue') },
       { path: 'register', name: 'Register', component: () => import('@/views/RegisterView.vue') }
     ]

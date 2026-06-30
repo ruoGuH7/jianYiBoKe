@@ -15,7 +15,7 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: auto
-#      update-strategy: not_null#更新策略：只更新非空字段
+      update-strategy: not_null  # 更新策略：只更新非空字段，防止空值覆盖已有数据
 
 jwt:
   secret: MySecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong2024Blog

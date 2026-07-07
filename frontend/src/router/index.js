@@ -21,12 +21,12 @@ const routes = [
     component: () => import('@/layouts/AdminLayout.vue'),
     meta: { requiresAuth: true },
     children: [
-      { path: '', name: 'Dashboard', component: () => import('@/views/admin/Dashboard.vue') },
-      { path: 'articles', name: 'ArticleManage', component: () => import('@/views/admin/ArticleManage.vue') },
-      { path: 'articles/create', name: 'ArticleCreate', component: () => import('@/views/admin/ArticleEdit.vue') },
-      { path: 'articles/:id/edit', name: 'ArticleEdit', component: () => import('@/views/admin/ArticleEdit.vue') },
-      { path: 'categories', name: 'CategoryManage', component: () => import('@/views/admin/CategoryManage.vue') },
-      { path: 'tags', name: 'TagManage', component: () => import('@/views/admin/TagManage.vue') }
+      { path: '', name: 'Dashboard', component: () => import('@/views/admin/Dashboard.vue'), meta: { title: '仪表盘' } },
+      { path: 'articles', name: 'ArticleManage', component: () => import('@/views/admin/ArticleManage.vue'), meta: { title: '文章管理' } },
+      { path: 'articles/create', name: 'ArticleCreate', component: () => import('@/views/admin/ArticleEdit.vue'), meta: { title: '写文章' } },
+      { path: 'articles/:id/edit', name: 'ArticleEdit', component: () => import('@/views/admin/ArticleEdit.vue'), meta: { title: '编辑文章' } },
+      { path: 'categories', name: 'CategoryManage', component: () => import('@/views/admin/CategoryManage.vue'), meta: { title: '分类管理' } },
+      { path: 'tags', name: 'TagManage', component: () => import('@/views/admin/TagManage.vue'), meta: { title: '标签管理' } }
     ]
   },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: () => import('@/views/NotFound.vue') }

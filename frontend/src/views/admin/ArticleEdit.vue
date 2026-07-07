@@ -1,18 +1,33 @@
 <template>
   <div class="article-edit">
-    <el-card>
+    <el-card class="edit-card">
       <template #header>
-        <span>{{ isEdit ? '编辑文章' : '写文章' }}</span>
+        <div class="edit-header">
+          <span class="edit-title">{{ isEdit ? '编辑文章' : '写文章' }}</span>
+          <span class="edit-hint">支持 Markdown 语法</span>
+        </div>
       </template>
-      <el-form :model="form" :rules="rules" ref="formRef" label-width="80px">
+      <el-form :model="form" :rules="rules" ref="formRef" label-width="80px" class="edit-form">
         <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入文章标题" />
+          <el-input v-model="form.title" placeholder="请输入文章标题" size="large" class="title-input" />
         </el-form-item>
-        <el-form-item label="分类" prop="categoryId">
-          <el-select v-model="form.categoryId" placeholder="请选择分类" clearable>
-            <el-option v-for="cat in articleStore.categories" :key="cat.id" :label="cat.name" :value="cat.id" />
-          </el-select>
-        </el-form-item>
+        <el-row :gutter="16">
+          <el-col :span="12">
+            <el-form-item label="分类" prop="categoryId">
+              <el-select v-model="form.categoryId" placeholder="请选择分类" clearable style="width: 100%">
+                <el-option v-for="cat in articleStore.categories" :key="cat.id" :label="cat.name" :value="cat.id" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="状态">
+              <el-radio-group v-model="form.status">
+                <el-radio :label="1" class="radio-publish">发布</el-radio>
+                <el-radio :label="0" class="radio-draft">草稿</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-form-item label="标签">
           <el-select v-model="form.tagIds" multiple placeholder="请选择标签" style="width: 100%">
             <el-option v-for="tag in articleStore.tags" :key="tag.id" :label="tag.name" :value="tag.id" />
@@ -32,28 +47,29 @@
               :before-upload="beforeUpload"
             >
               <img v-if="form.coverImage" :src="form.coverImage" class="avatar" />
-              <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
+              <div v-else class="upload-placeholder">
+                <el-icon :size="28"><Plus /></el-icon>
+                <span>上传封面</span>
+              </div>
             </el-upload>
             <div class="cover-tip">点击上传封面图（支持 JPG/PNG，不超过 5MB）</div>
           </div>
-        </el-form-item>
-        <el-form-item label="状态">
-          <el-radio-group v-model="form.status">
-            <el-radio :label="1">发布</el-radio>
-            <el-radio :label="0">草稿</el-radio>
-          </el-radio-group>
         </el-form-item>
         <el-form-item label="内容" prop="content" class="editor-form-item">
           <md-editor
             v-model="form.content"
             :toolbars="toolbars"
-            style="height: 500px"
+            style="height: 520px"
             placeholder="请输入文章内容（支持 Markdown 语法）"
           />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="submitting" @click="submitForm">保存</el-button>
-          <el-button @click="$router.back()">取消</el-button>
+          <div class="form-actions">
+            <el-button type="primary" :loading="submitting" @click="submitForm" size="large" class="btn-submit">
+              <el-icon><Check /></el-icon> {{ isEdit ? '更新文章' : '发布文章' }}
+            </el-button>
+            <el-button @click="$router.back()" size="large">取消</el-button>
+          </div>
         </el-form-item>
       </el-form>
     </el-card>
@@ -67,7 +83,7 @@ import { useArticleStore } from '@/store/article'
 import { useAuthStore } from '@/store/auth'
 import { saveArticle, updateArticle, getArticleById } from '@/api/article'
 import { ElMessage } from 'element-plus'
-import { Plus } from '@element-plus/icons-vue'
+import { Plus, Check } from '@element-plus/icons-vue'
 import { MdEditor } from 'md-editor-v3'
 
 const route = useRoute()
@@ -77,12 +93,10 @@ const authStore = useAuthStore()
 const formRef = ref(null)
 const submitting = ref(false)
 
-// 上传请求头（携带 token）
 const uploadHeaders = computed(() => ({
   Authorization: `Bearer ${authStore.token}`
 }))
 
-// Markdown 编辑器工具栏配置
 const toolbars = [
   'bold', 'italic', 'underline', 'strikeThrough', '-',
   'title', 'h1', 'h2', 'h3', '-',
@@ -115,7 +129,6 @@ const rules = {
   content: [{ required: true, message: '请输入内容', trigger: 'blur' }]
 }
 
-// 上传成功回调
 function handleUploadSuccess(response) {
   if (response.code === 200 && response.data?.url) {
     form.coverImage = response.data.url
@@ -125,11 +138,9 @@ function handleUploadSuccess(response) {
   }
 }
 
-// 上传前校验
 function beforeUpload(file) {
   const isImage = file.type.startsWith('image/')
   const isLt5M = file.size / 1024 / 1024 < 5
-
   if (!isImage) {
     ElMessage.error('只能上传图片文件')
     return false
@@ -192,44 +203,105 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.article-edit {
+  max-width: 960px;
+}
+.edit-card {
+  border-radius: 16px !important;
+}
+.edit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.edit-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+.edit-hint {
+  font-size: 12px;
+  color: #b0b8c6;
+  background: #f5f7fa;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.edit-form {
+  margin-top: 8px;
+}
+.title-input :deep(.el-input__wrapper) {
+  border-radius: 10px;
+}
+
+/* Radio buttons */
+.radio-publish :deep(.el-radio__input.is-checked .el-radio__inner) {
+  background: #409eff;
+  border-color: #409eff;
+}
+.radio-draft :deep(.el-radio__input.is-checked .el-radio__inner) {
+  background: #909399;
+  border-color: #909399;
+}
+
+/* Upload */
 .cover-upload {
   display: flex;
   align-items: flex-start;
   gap: 16px;
 }
 .avatar-uploader :deep(.el-upload) {
-  border: 1px dashed #d9d9d9;
-  border-radius: 6px;
+  border: 2px dashed #d9d9d9;
+  border-radius: 12px;
   cursor: pointer;
-  width: 150px;
-  height: 100px;
+  width: 160px;
+  height: 110px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: border-color 0.3s;
+  transition: all 0.3s;
 }
 .avatar-uploader :deep(.el-upload:hover) {
   border-color: #409eff;
+  background: rgba(64,158,255,0.02);
+}
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #b0b8c6;
+  font-size: 12px;
 }
 .avatar {
-  display: flex;
-  width: 150px;
-  height: 100px;
+  width: 160px;
+  height: 110px;
   object-fit: cover;
   display: block;
-}
-.avatar-uploader-icon {
-  font-size: 28px;
-  color: #8c939d;
 }
 .cover-tip {
   font-size: 12px;
   color: #909399;
   align-self: center;
 }
+
+/* Editor */
 .editor-form-item :deep(.md-editor) {
-  border: 1px solid var(--el-border-color);
-  border-radius: 4px;
+  border: 1px solid #e4e7ed;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Submit */
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+.btn-submit {
+  border-radius: 10px !important;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 </style>

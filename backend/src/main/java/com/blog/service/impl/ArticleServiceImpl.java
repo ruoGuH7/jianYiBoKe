@@ -54,7 +54,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
 
     @Override
     public Result getArticleDetail(Long id) {
-        Article article = articleMapper.selectById(id);
+        Article article = articleMapper.selectArticleDetail(id);
         if (article == null) {
             return Result.error("文章不存在");
         }

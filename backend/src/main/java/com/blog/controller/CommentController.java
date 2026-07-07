@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/articles/{articleId}/comments")
 public class CommentController {
 
     @Autowired
@@ -18,12 +17,12 @@ public class CommentController {
     @Autowired
     private JwtUtils jwtUtils;
 
-    @GetMapping
+    @GetMapping("/articles/{articleId}/comments")
     public Result list(@PathVariable Long articleId) {
         return commentService.getCommentsByArticleId(articleId);
     }
 
-    @PostMapping
+    @PostMapping("/articles/{articleId}/comments")
     public Result create(@RequestHeader("Authorization") String authHeader,
                          @PathVariable Long articleId,
                          @Valid @RequestBody Comment comment) {
@@ -31,5 +30,10 @@ public class CommentController {
         Long userId = jwtUtils.getUserIdFromToken(token);
         comment.setArticleId(articleId);
         return commentService.addComment(userId, comment);
+    }
+
+    @GetMapping("/admin/comments/count")
+    public Result count() {
+        return commentService.getTotalCount();
     }
 }

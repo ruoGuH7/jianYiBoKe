@@ -3,8 +3,8 @@ import { ref, computed } from 'vue'
 import { login, register } from '@/api/auth'
 
 export const useAuthStore = defineStore('auth', () => {
-  const token = ref(sessionStorage.getItem('token') || '')
-  const user = ref(JSON.parse(sessionStorage.getItem('user') || 'null'))
+  const token = ref(localStorage.getItem('token') || '')
+  const user = ref(JSON.parse(localStorage.getItem('user') || 'null'))
 
   const isLoggedIn = computed(() => !!token.value)
 
@@ -13,8 +13,8 @@ export const useAuthStore = defineStore('auth', () => {
     if (res.data.code === 200) {
       token.value = res.data.data.token
       user.value = res.data.data.user
-      sessionStorage.setItem('token', token.value)
-      sessionStorage.setItem('user', JSON.stringify(user.value))
+      localStorage.setItem('token', token.value)
+      localStorage.setItem('user', JSON.stringify(user.value))
     }
     return res
   }
@@ -26,8 +26,8 @@ export const useAuthStore = defineStore('auth', () => {
   function logout() {
     token.value = ''
     user.value = null
-    sessionStorage.removeItem('token')
-    sessionStorage.removeItem('user')
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
   }
 
   return { token, user, isLoggedIn, doLogin, doRegister, logout }

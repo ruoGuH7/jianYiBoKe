@@ -124,7 +124,35 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.search-card, .table-card {
+.search-card {
   margin-bottom: 20px;
+  border-radius: 16px !important;
+}
+.search-card :deep(.el-card__body) {
+  padding: 20px 24px;
+}
+.table-card {
+  border-radius: 16px !important;
+}
+.table-card :deep(.el-table) {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-card :deep(.el-table th.el-table__cell) {
+  background: #fafbfc;
+  color: #444;
+  font-weight: 600;
+}
+.table-card :deep(.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell) {
+  background: #fafbfd;
+}
+.table-card :deep(.el-table__body tr:hover > td.el-table__cell) {
+  background: rgba(64,158,255,0.03);
+}
+.table-card :deep(.el-pagination) {
+  padding: 8px 0;
+}
+.table-card :deep(.el-pagination.is-background .el-pager li.is-active) {
+  background: linear-gradient(135deg, #409eff, #a855f7);
 }
 </style>

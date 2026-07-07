@@ -28,4 +28,10 @@ public class CommentServiceImpl extends ServiceImpl<CommentMapper, Comment> impl
         save(comment);
         return Result.success("评论成功", comment);
     }
+
+    @Override
+    public Result getTotalCount() {
+        long count = count();
+        return Result.success(count);
+    }
 }

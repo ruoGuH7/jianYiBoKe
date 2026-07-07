@@ -6,6 +6,7 @@ D:\vue\blog\backend\src\main\java\com\blog\mapper\ArticleMapper.java
 D:\vue\blog\backend\src\main\java\com\blog\mapper\CategoryMapper.java
 D:\vue\blog\backend\src\main\java\com\blog\entity\Comment.java
 D:\vue\blog\backend\src\main\java\com\blog\service\CommentService.java
+D:\vue\blog\backend\src\main\java\com\blog\config\WebMvcConfig.java
 D:\vue\blog\backend\src\main\java\com\blog\controller\TagController.java
 D:\vue\blog\backend\src\main\java\com\blog\mapper\CommentMapper.java
 D:\vue\blog\backend\src\main\java\com\blog\controller\AuthController.java
@@ -20,6 +21,7 @@ D:\vue\blog\backend\src\main\java\com\blog\config\AppConfig.java
 D:\vue\blog\backend\src\main\java\com\blog\service\impl\ArticleServiceImpl.java
 D:\vue\blog\backend\src\main\java\com\blog\entity\Article.java
 D:\vue\blog\backend\src\main\java\com\blog\service\UserService.java
+D:\vue\blog\backend\src\main\java\com\blog\controller\FileController.java
 D:\vue\blog\backend\src\main\java\com\blog\service\impl\CategoryServiceImpl.java
 D:\vue\blog\backend\src\main\java\com\blog\entity\Tag.java
 D:\vue\blog\backend\src\main\java\com\blog\dto\ArticleDto.java

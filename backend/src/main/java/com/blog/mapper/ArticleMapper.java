@@ -12,7 +12,8 @@ import org.apache.ibatis.annotations.Select;
 public interface ArticleMapper extends BaseMapper<Article> {
 
     @Select("<script>" +
-            "SELECT a.*, c.name AS category_name, u.username, u.nickname " +
+            "SELECT a.*, c.name AS category_name, u.username, u.nickname, " +
+            "(SELECT COUNT(*) FROM comment WHERE article_id = a.id) AS comment_count " +
             "FROM article a " +
             "LEFT JOIN category c ON a.category_id = c.id " +
             "LEFT JOIN user u ON a.user_id = u.id " +
@@ -30,7 +31,8 @@ public interface ArticleMapper extends BaseMapper<Article> {
                                       @Param("keyword") String keyword);
 
     @Select("<script>" +
-            "SELECT a.*, c.name AS category_name, u.username, u.nickname " +
+            "SELECT a.*, c.name AS category_name, u.username, u.nickname, " +
+            "(SELECT COUNT(*) FROM comment WHERE article_id = a.id) AS comment_count " +
             "FROM article a " +
             "LEFT JOIN category c ON a.category_id = c.id " +
             "LEFT JOIN user u ON a.user_id = u.id " +
@@ -43,4 +45,12 @@ public interface ArticleMapper extends BaseMapper<Article> {
     IPage<Article> selectAdminArticlePage(Page<Article> page,
                                            @Param("categoryId") Long categoryId,
                                            @Param("keyword") String keyword);
+
+    @Select("SELECT a.*, c.name AS category_name, u.username, u.nickname, " +
+            "(SELECT COUNT(*) FROM comment WHERE article_id = a.id) AS comment_count " +
+            "FROM article a " +
+            "LEFT JOIN category c ON a.category_id = c.id " +
+            "LEFT JOIN user u ON a.user_id = u.id " +
+            "WHERE a.id = #{id}")
+    Article selectArticleDetail(@Param("id") Long id);
 }

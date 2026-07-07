@@ -132,4 +132,25 @@ onMounted(() => loadData())
   justify-content: space-between;
   align-items: center;
 }
+.category-manage :deep(.el-card) {
+  border-radius: 16px !important;
+}
+.category-manage :deep(.el-table) {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.category-manage :deep(.el-table th.el-table__cell) {
+  background: #fafbfc;
+  color: #444;
+  font-weight: 600;
+}
+.category-manage :deep(.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell) {
+  background: #fafbfd;
+}
+.category-manage :deep(.el-table__body tr:hover > td.el-table__cell) {
+  background: rgba(64,158,255,0.03);
+}
+.category-manage :deep(.el-dialog) {
+  border-radius: 16px;
+}
 </style>

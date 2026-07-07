@@ -28,5 +28,9 @@ public class Article {
     @TableField(exist = false)
     private String username;
     @TableField(exist = false)
+    private String nickname;
+    @TableField(exist = false)
+    private Integer commentCount;
+    @TableField(exist = false)
     private List<Tag> tags;
 }

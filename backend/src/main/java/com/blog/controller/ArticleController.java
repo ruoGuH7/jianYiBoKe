@@ -5,6 +5,7 @@ import com.blog.common.Result;
 import com.blog.dto.ArticleDto;
 import com.blog.service.ArticleService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

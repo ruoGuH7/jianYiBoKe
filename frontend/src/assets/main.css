@@ -1,3 +1,38 @@
+/* ============================================
+   Global Design System — Premium Blog Theme
+   ============================================ */
+
+/* --- CSS Variables --- */
+:root {
+  --primary: #409eff;
+  --primary-light: #66b1ff;
+  --primary-dark: #3a8ee6;
+  --accent: #a855f7;
+  --accent-light: #c084fc;
+  --gradient-primary: linear-gradient(135deg, #409eff 0%, #a855f7 100%);
+  --gradient-warm: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #fda085 100%);
+  --gradient-cool: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --bg-page: #f0f2f5;
+  --bg-card: #ffffff;
+  --bg-dark: #1a1a2e;
+  --text-primary: #2c3e50;
+  --text-secondary: #606266;
+  --text-muted: #909399;
+  --border-light: #ebeef5;
+  --border-lighter: #f2f6fc;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-glow: 0 0 30px rgba(64,158,255,0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset --- */
 * {
   margin: 0;
   padding: 0;
@@ -9,99 +44,248 @@ a {
   color: inherit;
 }
 
+/* --- Utility --- */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* Blog card hover effect */
-.article-card {
-  transition: transform 0.2s, box-shadow 0.2s;
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-.article-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c0c4cc;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #909399;
 }
 
-/* Rich text / Markdown content styling */
+/* --- Selection --- */
+::selection {
+  background: rgba(64, 158, 255, 0.2);
+  color: var(--text-primary);
+}
+
+/* ============================================
+   Keyframes — Reusable Animations
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(64,158,255,0.2); }
+  50%      { box-shadow: 0 0 24px rgba(64,158,255,0.4); }
+}
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   Article Card — Premium Hover
+   ============================================ */
+.article-card {
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+.article-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(64,158,255,0.08) !important;
+}
+
+/* ============================================
+   Article Content — Rich Typography
+   ============================================ */
 .article-content {
-  line-height: 1.8;
+  line-height: 1.9;
   font-size: 16px;
+  color: var(--text-primary);
 }
 .article-content p {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 .article-content img {
   max-width: 100%;
-  border-radius: 4px;
-  margin: 10px 0;
+  border-radius: var(--radius-md);
+  margin: 16px 0;
+  box-shadow: var(--shadow-sm);
 }
 .article-content pre {
-  background: #f4f4f4;
-  padding: 16px;
-  border-radius: 4px;
+  background: #282c34;
+  color: #abb2bf;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
   overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 18px 0;
 }
 .article-content code {
-  background: #f0f0f0;
-  padding: 2px 6px;
-  border-radius: 3px;
+  background: rgba(64,158,255,0.08);
+  color: #e06c75;
+  padding: 2px 8px;
+  border-radius: 4px;
   font-size: 14px;
-  font-family: Consolas, Monaco, monospace;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, Monaco, monospace;
 }
 .article-content pre code {
   background: none;
+  color: inherit;
   padding: 0;
 }
 .article-content blockquote {
-  border-left: 4px solid #409eff;
-  padding: 10px 16px;
-  margin: 16px 0;
-  background: #f8f9fa;
-  color: #666;
+  border-left: 4px solid var(--primary);
+  padding: 14px 20px;
+  margin: 20px 0;
+  background: linear-gradient(90deg, rgba(64,158,255,0.04) 0%, transparent 100%);
+  color: var(--text-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic;
 }
-.article-content h1 { font-size: 28px; margin: 24px 0 16px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
-.article-content h2 { font-size: 24px; margin: 22px 0 14px; }
-.article-content h3 { font-size: 20px; margin: 20px 0 12px; }
-.article-content h4 { font-size: 18px; margin: 18px 0 10px; }
+.article-content h1 {
+  font-size: 30px;
+  margin: 28px 0 18px;
+  border-bottom: 2px solid var(--border-light);
+  padding-bottom: 12px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.article-content h2 { font-size: 26px; margin: 24px 0 16px; color: var(--text-primary); }
+.article-content h3 { font-size: 22px; margin: 22px 0 14px; color: var(--text-primary); }
+.article-content h4 { font-size: 18px; margin: 20px 0 12px; color: var(--text-secondary); }
 .article-content ul,
 .article-content ol {
-  padding-left: 24px;
-  margin-bottom: 16px;
+  padding-left: 26px;
+  margin-bottom: 18px;
 }
 .article-content li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .article-content table {
   width: 100%;
   border-collapse: collapse;
-  margin: 16px 0;
+  margin: 20px 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 .article-content th,
 .article-content td {
-  border: 1px solid #ddd;
-  padding: 10px 14px;
+  border: 1px solid var(--border-light);
+  padding: 12px 16px;
   text-align: left;
 }
 .article-content th {
-  background: #f5f7fa;
-  font-weight: 600;
+  background: linear-gradient(135deg, #f8f9fb, #eef1f6);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 .article-content tr:nth-child(even) {
-  background: #fafafa;
+  background: #fafbfc;
+}
+.article-content tr:hover {
+  background: rgba(64,158,255,0.03);
 }
 .article-content a {
-  color: #409eff;
+  color: var(--primary);
+  border-bottom: 1px dashed var(--primary-light);
+  transition: all var(--transition-fast);
 }
 .article-content a:hover {
-  text-decoration: underline;
+  border-bottom-style: solid;
+  text-decoration: none;
 }
 .article-content hr {
   border: none;
-  border-top: 1px solid #eee;
-  margin: 24px 0;
+  border-top: 1px solid var(--border-light);
+  margin: 28px 0;
 }
 .article-content input[type="checkbox"] {
-  margin-right: 6px;
+  margin-right: 8px;
+  accent-color: var(--primary);
+}
+
+/* ============================================
+   Element Plus Global Overrides
+   ============================================ */
+.el-card {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--border-light) !important;
+  transition: box-shadow var(--transition-smooth);
+}
+.el-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  transition: all var(--transition-smooth) !important;
+}
+.el-button--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow) !important;
+  opacity: 0.92;
+}
+
+.el-button--primary.is-plain {
+  background: rgba(64,158,255,0.08) !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(64,158,255,0.2) !important;
+}
+
+.el-tag {
+  border-radius: 6px !important;
+  font-weight: 500;
+}
+
+.el-input__wrapper {
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.el-menu {
+  border-right: none !important;
+}
+
+/* ============================================
+   Responsive helper
+   ============================================ */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 14px;
+  }
+  .article-content {
+    font-size: 15px;
+  }
+  .article-content h1 { font-size: 24px; }
+  .article-content h2 { font-size: 21px; }
 }

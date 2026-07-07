@@ -49,13 +49,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             return Result.error("用户名已存在");
         }
         User user = new User();
-        user.setUsername(registerDto.getUsername());
-        user.setPassword(passwordEncoder.encode(registerDto.getPassword()));
+        user.setUsername(registerDto.getUsername());//设置字段
+        user.setPassword(passwordEncoder.encode(registerDto.getPassword()));//密码加密（重点）
         user.setNickname(registerDto.getNickname() != null ? registerDto.getNickname() : registerDto.getUsername());
         user.setEmail(registerDto.getEmail());
         user.setRole("USER");
-        save(user);
-        user.setPassword(null);
+        save(user); //把一个对象直接插入数据库（新增用户）
+        user.setPassword(null);//密码不返回给前端
         return Result.success("注册成功", user);
     }
 
@@ -63,6 +63,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public User findByUsername(String username) {
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(User::getUsername, username);
-        return getOne(wrapper);
+        return getOne(wrapper); //根据条件查询一条记录
     }
 }

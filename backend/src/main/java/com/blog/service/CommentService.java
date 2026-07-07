@@ -7,4 +7,5 @@ import com.blog.entity.Comment;
 public interface CommentService extends IService<Comment> {
     Result getCommentsByArticleId(Long articleId);
     Result addComment(Long userId, Comment comment);
+    Result getTotalCount();
 }

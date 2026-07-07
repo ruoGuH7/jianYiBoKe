@@ -16,7 +16,7 @@
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="150">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openForm(row.id)">编辑</el-button>
+            <el-button link type="info" @click="openForm(row.id)">编辑</el-button>
             <el-button link type="danger" @click="handleDelete(row.id)">删除</el-button>
           </template>
         </el-table-column>
@@ -123,5 +123,26 @@ onMounted(() => loadData())
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+.tag-manage :deep(.el-card) {
+  border-radius: 16px !important;
+}
+.tag-manage :deep(.el-table) {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tag-manage :deep(.el-table th.el-table__cell) {
+  background: #fafbfc;
+  color: #444;
+  font-weight: 600;
+}
+.tag-manage :deep(.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell) {
+  background: #fafbfd;
+}
+.tag-manage :deep(.el-table__body tr:hover > td.el-table__cell) {
+  background: rgba(64,158,255,0.03);
+}
+.tag-manage :deep(.el-dialog) {
+  border-radius: 16px;
 }
 </style>

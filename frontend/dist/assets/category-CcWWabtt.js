@@ -1,0 +1,1 @@
+import{r as e}from"./index-CSyh9TNM.js";function t(){return e.get(`/api/categories`)}function n(t){return e.post(`/api/categories`,t)}function r(t,n){return e.put(`/api/categories/${t}`,n)}function i(t){return e.delete(`/api/categories/${t}`)}export{r as i,t as n,n as r,i as t};

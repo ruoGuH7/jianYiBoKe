@@ -1,0 +1,1 @@
+import{r as e}from"./index-CSyh9TNM.js";function t(t){return e.get(`/api/articles/${t}/comments`)}function n(t,n){return e.post(`/api/articles/${t}/comments`,n)}function r(){return e.get(`/api/admin/comments/count`)}export{r as n,t as r,n as t};

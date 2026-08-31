@@ -25,9 +25,15 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements TagSe
 
     @Override
     public Result createTag(Tag tag) {
-        LambdaQueryWrapper<Tag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(Tag::getName, tag.getName());
-        if (count(wrapper) > 0) {
+//        LambdaQueryWrapper<Tag> wrapper = new LambdaQueryWrapper<>();
+//        wrapper.eq(Tag::getName, tag.getName());
+//        if (count(wrapper) > 0) {
+//            return Result.error("标签名称已存在");
+//        }
+        Tag existTag = lambdaQuery()
+                .eq(Tag::getName, tag.getName())
+                .one();
+        if (existTag != null) {
             return Result.error("标签名称已存在");
         }
         save(tag);

@@ -2,6 +2,7 @@ package com.blog.service.impl;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.blog.anno.LogOperation;
 import com.blog.common.Result;
 import com.blog.dto.ArticleDto;
 import com.blog.entity.Article;
@@ -30,6 +31,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @LogOperation
     @Override
     public Result getArticlePage(Integer page, Integer size, Long categoryId, Long tagId, String keyword) {
         Page<Article> pageParam = new Page<>(page, size);

@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.blog.entity.Article;
+import io.swagger.v3.oas.annotations.Operation;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -11,6 +12,7 @@ import org.apache.ibatis.annotations.Select;
 @Mapper
 public interface ArticleMapper extends BaseMapper<Article> {
 
+    @Operation(summary = "创建文章", description = "登录用户创建新的博客文章")
     @Select("<script>" +
             "SELECT a.*, c.name AS category_name, u.username, u.nickname, " +
             "(SELECT COUNT(*) FROM comment WHERE article_id = a.id) AS comment_count " +
@@ -30,6 +32,7 @@ public interface ArticleMapper extends BaseMapper<Article> {
                                       @Param("tagId") Long tagId,
                                       @Param("keyword") String keyword);
 
+    @Operation(summary = "创建文章", description = "登录用户创建新的博客文章")
     @Select("<script>" +
             "SELECT a.*, c.name AS category_name, u.username, u.nickname, " +
             "(SELECT COUNT(*) FROM comment WHERE article_id = a.id) AS comment_count " +
@@ -46,6 +49,7 @@ public interface ArticleMapper extends BaseMapper<Article> {
                                            @Param("categoryId") Long categoryId,
                                            @Param("keyword") String keyword);
 
+    @Operation(summary = "创建文章", description = "登录用户创建新的博客文章")
     @Select("SELECT a.*, c.name AS category_name, u.username, u.nickname, " +
             "(SELECT COUNT(*) FROM comment WHERE article_id = a.id) AS comment_count " +
             "FROM article a " +

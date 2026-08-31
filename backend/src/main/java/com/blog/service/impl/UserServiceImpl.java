@@ -34,6 +34,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (!passwordEncoder.matches(loginDto.getPassword(), user.getPassword())) {
             return Result.error("用户名或密码错误");
         }
+        //生成token
         String token = jwtUtils.generateToken(user.getId(), user.getUsername());
         user.setPassword(null);
         Map<String, Object> data = new HashMap<>();

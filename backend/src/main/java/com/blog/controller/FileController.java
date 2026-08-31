@@ -1,6 +1,10 @@
 package com.blog.controller;
 
 import com.blog.common.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -16,6 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+@Tag(name = "文件上传", description = "图片上传相关接口")
 @RestController
 @RequestMapping("/upload")
 public class FileController {
@@ -23,8 +28,11 @@ public class FileController {
     @Value("${file.upload-dir:uploads}")
     private String uploadDir;
 
+    @Operation(summary = "上传图片", description = "需要登录，仅支持图片格式，最大 5MB")
+    @SecurityRequirement(name = "Bearer Token")
     @PostMapping("/image")
-    public Result uploadImage(@RequestParam("file") MultipartFile file) {
+    public Result uploadImage(@Parameter(description = "图片文件", required = true)
+                              @RequestParam("file") MultipartFile file) {
         if (file.isEmpty()) {
             return Result.error("文件为空");
         }

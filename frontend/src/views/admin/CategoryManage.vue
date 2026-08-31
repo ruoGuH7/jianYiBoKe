@@ -17,7 +17,7 @@
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="150">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openForm(row.id)">编辑</el-button>
+            <el-button link type="info" @click="openForm(row.id)">编辑</el-button>
             <el-button link type="danger" @click="handleDelete(row.id)">删除</el-button>
           </template>
         </el-table-column>

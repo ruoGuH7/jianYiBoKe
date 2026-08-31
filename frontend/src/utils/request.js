@@ -3,11 +3,9 @@ import { ElMessage } from 'element-plus'
 import router from '@/router'
 import { useAuthStore } from '@/store/auth'
 
-// [部署标记] baseURL 从环境变量读取：
-//   - 本地开发(.env.development)：为空，走 Vite proxy → localhost:8080
-//   - 生产部署(.env.production)：设为后端公网地址，如 https://api.xxx.com
+
 const request = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '',
+  baseURL: '',
   timeout: 15000
 })
 

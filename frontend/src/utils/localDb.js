@@ -5,20 +5,37 @@
  * 这样上层 API 层可以保持原来的响应格式，页面组件无需关心数据来源。
  */
 
+import { createCover, coverFromArticle, isUsableCover } from './cover'
+import { springbootArticles } from '../data/springboot-knowledge'
+import { knowledgeDetailArticles } from '../data/knowledge-detail'
+
 const DB_KEY = 'blog-frontend-db-v1'
+const DB_VERSION = 13
+
+/** 知识点文章的发布时间：11-19 晚 20:00 起逐个递减，保证 8 篇在时间线上连成一块 */
+const KB_SOURCES = ['knowledge-base', 'knowledge-detail']
+const kbTime = (index) => `2026-11-19 ${String(20 - index).padStart(2, '0')}:00:00`
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
 const pad = (n) => String(n).padStart(2, '0')
+
+// 演示文章的封面参数，迁移旧数据时也用它重建封面
+const DEMO_COVERS = {
+  1: ['Vue3 博客', '#38bdf8', '#a78bfa'],
+  2: ['Spring Boot', '#0ea5e9', '#2563eb'],
+  3: ['Redis 缓存', '#f43f5e', '#f59e0b'],
+  4: ['Obsidian', '#8b5cf6', '#ec4899'],
+  5: ['时间管理', '#14b8a6', '#0ea5e9']
+}
 
 export function nowString() {
   const d = new Date()
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
 }
 
-// 生成一张内联 SVG 封面，避免依赖外部图片或后端 /uploads 接口
-function svgCover(label, from, to) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="1200" height="600" fill="url(#g)"/><circle cx="1020" cy="120" r="180" fill="rgba(255,255,255,0.08)"/><circle cx="180" cy="520" r="240" fill="rgba(255,255,255,0.06)"/><text x="72" y="330" font-size="92" font-family="sans-serif" font-weight="bold" fill="rgba(255,255,255,0.92)">${label}</text><text x="76" y="400" font-size="30" font-family="sans-serif" fill="rgba(255,255,255,0.65)">BLOG · NOTES</text></svg>`
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+function demoCover(id) {
+  const preset = DEMO_COVERS[id]
+  return preset ? createCover(...preset) : ''
 }
 
 function createSeed() {
@@ -44,9 +61,7 @@ function createSeed() {
   ]
 
   const categories = [
-    { id: 1, name: '前端开发', description: 'Vue、工程化与浏览器里的那些事', createTime: '2025-02-01 09:00:00' },
-    { id: 2, name: 'Java 后端', description: 'Spring Boot、数据库与分布式学习笔记', createTime: '2025-02-01 09:05:00' },
-    { id: 3, name: '效率工具', description: '让日常工作流更顺手的工具与插件', createTime: '2025-02-01 09:10:00' },
+    { id: 1, name: '技术笔记', description: '前端、后端与工具链的学习笔记', createTime: '2025-02-01 09:00:00' },
     { id: 4, name: '生活随笔', description: '一些不那么技术化的记录', createTime: '2025-02-01 09:15:00' }
   ]
 
@@ -57,7 +72,8 @@ function createSeed() {
     { id: 4, name: 'Spring Boot', createTime: '2025-02-02 09:00:00' },
     { id: 5, name: 'Redis', createTime: '2025-02-02 09:00:00' },
     { id: 6, name: '效率', createTime: '2025-02-02 09:00:00' },
-    { id: 7, name: '随笔', createTime: '2025-02-02 09:00:00' }
+    { id: 7, name: '随笔', createTime: '2025-02-02 09:00:00' },
+    { id: 8, name: '知识点总结', createTime: '2025-02-02 09:00:00' }
   ]
 
   const articles = [
@@ -65,7 +81,7 @@ function createSeed() {
       id: 1,
       title: '用 Vue3 搭一个真正好用的博客前台',
       summary: '从路由、状态管理到阅读体验，记录一次博客前台的完整改造过程。',
-      coverImage: svgCover('Vue3 博客', '#409eff', '#a855f7'),
+      coverImage: demoCover(1),
       content: [
         '## 为什么要重写前台',
         '',
@@ -102,7 +118,7 @@ function createSeed() {
       id: 2,
       title: 'Spring Boot 3 里我最常用的几个工程实践',
       summary: '统一响应、参数校验、AOP 日志，这些小约定能省掉大量重复代码。',
-      coverImage: svgCover('Spring Boot', '#0ea5e9', '#2563eb'),
+      coverImage: demoCover(2),
       content: [
         '## 约定比技巧更重要',
         '',
@@ -124,7 +140,7 @@ function createSeed() {
         '',
         '简单，但前后端联调效率提升非常明显。'
       ].join('\n'),
-      categoryId: 2,
+      categoryId: 1,
       userId: 1,
       status: 1,
       viewCount: 86,
@@ -136,7 +152,7 @@ function createSeed() {
       id: 3,
       title: 'Redis 缓存设计的几个坑，我踩过一遍',
       summary: '缓存穿透、击穿、雪崩，以及一个最容易忽略的过期时间问题。',
-      coverImage: svgCover('Redis 缓存', '#f43f5e', '#f59e0b'),
+      coverImage: demoCover(3),
       content: [
         '## 三个老问题',
         '',
@@ -154,7 +170,7 @@ function createSeed() {
         '',
         '> 缓存不是银弹。先确认热点在哪，再决定要不要加缓存。'
       ].join('\n'),
-      categoryId: 2,
+      categoryId: 1,
       userId: 2,
       status: 1,
       viewCount: 203,
@@ -166,7 +182,7 @@ function createSeed() {
       id: 4,
       title: '把 Obsidian 变成第二大脑：我的插件组合',
       summary: 'Templater、Dataview、QuickAdd 和 Git 插件，是如何配合工作的。',
-      coverImage: svgCover('Obsidian', '#8b5cf6', '#ec4899'),
+      coverImage: demoCover(4),
       content: [
         '## 笔记库的结构',
         '',
@@ -183,7 +199,7 @@ function createSeed() {
         '',
         '工具够用就好，别把整理工具本身变成新的负担。'
       ].join('\n'),
-      categoryId: 3,
+      categoryId: 1,
       userId: 2,
       status: 1,
       viewCount: 67,
@@ -195,7 +211,7 @@ function createSeed() {
       id: 5,
       title: '写给自己的时间管理小抄',
       summary: '不追求把每一天塞满，只希望重要的事能稳定推进。',
-      coverImage: svgCover('时间管理', '#14b8a6', '#0ea5e9'),
+      coverImage: demoCover(5),
       content: [
         '## 三条够用的原则',
         '',
@@ -229,13 +245,56 @@ function createSeed() {
     }
   ]
 
+  // 从 Word 文档整理出的 Spring Boot 系列文章，统一归入「技术笔记」
+  springbootArticles.forEach((item, index) => {
+    const id = 100 + index
+    const created = `2026-11-${String(20 + index).padStart(2, '0')} 09:00:00`
+    articles.push({
+      id,
+      title: item.title,
+      summary: item.summary,
+      coverImage: coverFromArticle({ id, title: item.title }),
+      content: item.content,
+      categoryId: 1,
+      userId: 1,
+      status: 1,
+      viewCount: 0,
+      createTime: created,
+      updateTime: created,
+      tagIds: item.tagIds,
+      source: 'springboot-doc'
+    })
+  })
+
+  // 知识点分类总结：1 篇总览 + 7 篇分类笔记，按整理顺序排列
+  knowledgeDetailArticles.forEach((item, index) => {
+    const id = 200 + index
+    const created = kbTime(index)
+    articles.push({
+      id,
+      title: item.title,
+      summary: item.summary,
+      coverImage: coverFromArticle({ id, title: item.cover || item.title }),
+      content: item.content,
+      categoryId: 1,
+      userId: 1,
+      status: 1,
+      viewCount: 0,
+      createTime: created,
+      updateTime: created,
+      tagIds: item.tagIds,
+      kbKey: item.key,
+      source: 'knowledge-detail'
+    })
+  })
+
   const comments = [
     { id: 1, articleId: 1, userId: 2, content: '目录划分这段很实用，我也准备把 api 层单独收拢一下。', parentId: null, createTime: '2026-11-19 09:12:00' },
     { id: 2, articleId: 1, userId: 1, content: '阅读进度条确实是小成本大收益，感谢反馈！', parentId: 1, createTime: '2026-11-19 09:30:00' },
     { id: 3, articleId: 3, userId: 1, content: '“先确认热点在哪”这句值得贴在工位上。', parentId: null, createTime: '2026-11-07 13:20:00' }
   ]
 
-  return { version: 1, users, categories, tags, articles, comments }
+  return { version: DB_VERSION, users, categories, tags, articles, comments }
 }
 
 export function readDb() {
@@ -247,6 +306,167 @@ export function readDb() {
       ;['users', 'categories', 'tags', 'articles', 'comments'].forEach((key) => {
         if (!Array.isArray(db[key])) db[key] = []
       })
+
+      if (Number(db.version) < DB_VERSION) {
+        // v2：旧 /uploads 路径已失效，旧 SVG 封面也会裁掉标题；重建演示封面，用户上传的图片不受影响
+        db.articles.forEach((article) => {
+          const demo = demoCover(article.id)
+          if (demo && String(article.coverImage || '').startsWith('data:image/svg+xml')) {
+            article.coverImage = demo
+          } else if (!isUsableCover(article.coverImage)) {
+            article.coverImage = demo || coverFromArticle(article)
+          }
+        })
+
+        // v3：除「时间管理」外，其余文章统一归入「技术笔记」
+        let tech = db.categories.find((c) => Number(c.id) === 1) || db.categories.find((c) => c.name === '技术笔记')
+        if (!tech) {
+          tech = { id: nextId(db.categories), name: '技术笔记', description: '前端、后端与工具链的学习笔记', createTime: nowString() }
+          db.categories.push(tech)
+        }
+        tech.name = '技术笔记'
+
+        const timeArticle = db.articles.find((a) => a.title === '写给自己的时间管理小抄' || Number(a.id) === 5)
+        db.articles.forEach((article) => {
+          if (article !== timeArticle) article.categoryId = tech.id
+        })
+
+        let life = db.categories.find((c) => c.name === '生活随笔')
+        if (!life) {
+          life = { id: nextId(db.categories), name: '生活随笔', description: '一些不那么技术化的记录', createTime: nowString() }
+          db.categories.push(life)
+        }
+        if (timeArticle) timeArticle.categoryId = life.id
+
+        // 合并后不再使用的内置分类清掉，用户自建分类保留
+        db.categories = db.categories.filter((c) => {
+          const merged = ['前端开发', 'Java 后端', '效率工具'].includes(c.name)
+          return !merged || db.articles.some((a) => Number(a.categoryId) === Number(c.id))
+        })
+
+        // v5-v7：Word 文档导入的文章合并为 1 篇，并统一使用「Spring Boot」一个标签
+        let springTag = db.tags.find((t) => t.name === 'Spring Boot')
+        if (!springTag) {
+          springTag = { id: nextId(db.tags), name: 'Spring Boot', createTime: nowString() }
+          db.tags.push(springTag)
+        }
+
+        const template = springbootArticles[0]
+        if (template) {
+          const imported = db.articles
+            .filter((a) => a.source === 'springboot-doc' || a.source === 'springboot-doc-merged')
+            .sort((a, b) => Number(a.id) - Number(b.id))
+          // 旧版 8 篇按原顺序拼接，保留用户可能做过的修改；只有 1 篇时直接沿用其内容
+          const cn = ['一', '二', '三', '四', '五', '六', '七', '八']
+          let parts
+          if (imported.length === 0) {
+            parts = [template.content]
+          } else if (imported.length === 1) {
+            parts = [String(imported[0].content || '').replace(/^# .*\n+/, '')]
+          } else {
+            parts = imported.map((a, i) => `## ${cn[i] || (i + 1)}、${a.title}\n\n${String(a.content || '').replace(/^## (\d+\.)/gm, '### $1')}`)
+          }
+          const content = parts.join('\n\n')
+          const base = imported[0]
+          db.articles = db.articles.filter((a) => a.source !== 'springboot-doc' && a.source !== 'springboot-doc-merged')
+          const id = base ? Number(base.id) : nextId(db.articles)
+          db.articles.push({
+            id,
+            title: template.title,
+            summary: template.summary,
+            coverImage: base && isUsableCover(base.coverImage) ? base.coverImage : coverFromArticle({ id, title: template.title }),
+            content,
+            categoryId: base ? base.categoryId : 1,
+            userId: base ? base.userId : 1,
+            status: base ? base.status : 1,
+            viewCount: base ? base.viewCount : 0,
+            createTime: base ? base.createTime : nowString(),
+            updateTime: nowString(),
+            tagIds: [springTag.id],
+            source: 'springboot-doc'
+          })
+        }
+
+        // 只保留 Spring Boot 一个标签；旧细分标签若无文章使用则清理，用户仍在使用则保留
+        const sbSubTags = ['IOC/DI', 'AOP', '事务管理', '自动配置']
+        db.tags = db.tags.filter((tag) => {
+          if (!sbSubTags.includes(tag.name)) return true
+          return db.articles.some((a) => (a.tagIds || []).map(Number).includes(Number(tag.id)))
+        })
+
+        // v8：详情页已经显示文章标题，去掉正文开头重复的一级标题
+        db.articles.forEach((article) => {
+          if (article.source !== 'springboot-doc') return
+          const heading = `# ${article.title}`
+          if (String(article.content || '').startsWith(heading)) {
+            article.content = String(article.content).slice(heading.length).replace(/^\s+/, '')
+          }
+        })
+
+        // v9/v10：删除正文中所有来源说明，以及和文章标题重复的一级标题
+        db.articles.forEach((article) => {
+          if (article.source !== 'springboot-doc') return
+          const heading = `# ${article.title}`.trim()
+          const kept = String(article.content || '')
+            .split('\n')
+            .filter((line) => {
+              const text = line.trim()
+              return text !== heading && !text.startsWith('> 来源：《04-SpringBoot核心.docx》')
+            })
+          article.content = kept.join('\n').replace(/^\s+/, '')
+        })
+
+        // v11/v13：知识点详解（7 篇按大类的逐条讲解），统一挂「知识点总结」标签
+        let kbTag = db.tags.find((t) => t.name === '知识点总结')
+        if (!kbTag) {
+          kbTag = { id: nextId(db.tags), name: '知识点总结', createTime: nowString() }
+          db.tags.push(kbTag)
+        }
+        const kbOld = new Map()
+        db.articles.forEach((a) => {
+          if (KB_SOURCES.includes(a.source) && a.kbKey) kbOld.set(a.kbKey, a)
+        })
+        const kbKeys = new Set(knowledgeDetailArticles.map((i) => i.key))
+        // 已下线的旧篇目清掉，其余保留 id 与阅读数原地更新
+        db.articles = db.articles.filter((a) => !KB_SOURCES.includes(a.source) || kbKeys.has(a.kbKey))
+        knowledgeDetailArticles.forEach((item, index) => {
+          const old = kbOld.get(item.key)
+          if (old) {
+            old.title = item.title
+            old.summary = item.summary
+            old.content = item.content
+            old.tagIds = [kbTag.id]
+            old.coverImage = coverFromArticle({ id: old.id, title: item.cover || item.title })
+            old.createTime = kbTime(index)
+            old.updateTime = nowString()
+            return
+          }
+          const id = nextId(db.articles)
+          db.articles.push({
+            id,
+            title: item.title,
+            summary: item.summary,
+            coverImage: coverFromArticle({ id, title: item.cover || item.title }),
+            content: item.content,
+            categoryId: 1,
+            userId: 1,
+            status: 1,
+            viewCount: 0,
+            createTime: kbTime(index),
+            updateTime: nowString(),
+            tagIds: [kbTag.id],
+            kbKey: item.key,
+            source: 'knowledge-detail'
+          })
+        })
+
+        db.version = DB_VERSION
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify(db))
+        } catch (e) {
+          console.warn('[localDb] 迁移本地数据失败', e)
+        }
+      }
       return db
     }
   } catch (e) {

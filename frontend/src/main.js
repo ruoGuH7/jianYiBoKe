@@ -1,22 +1,55 @@
-import './assets/main.css'
-
 import { createApp } from 'vue'
 import App from './App.vue'
-import router from './router'
-import { createPinia } from 'pinia'
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
-//引入中文包
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-// Markdown 编辑器样式
-import 'md-editor-v3/lib/style.css'
+import router, { preloadAboutPage } from './router'
+import config from '../main.config.js'
+import './style.css'
 
-// 已移除登录/注册功能，顺手清理旧版本遗留的本地登录态
+const applySiteMeta = () => {
+  if (config.site?.title) {
+    document.title = config.site.title
+  }
+
+  if (config.site?.icon) {
+    let iconLink = document.querySelector("link[rel='icon']")
+    if (!iconLink) {
+      iconLink = document.createElement('link')
+      iconLink.setAttribute('rel', 'icon')
+      document.head.appendChild(iconLink)
+    }
+
+    const iconUrl = config.site.icon
+    iconLink.setAttribute('href', iconUrl)
+    iconLink.setAttribute('type', iconUrl.endsWith('.svg') ? 'image/svg+xml' : 'image/png')
+  }
+
+  document.documentElement.classList.toggle('special-light-palette', Boolean(config.site?.useSpecialLightPalette))
+  document.documentElement.classList.toggle('special-dark-palette', Boolean(config.site?.useSpecialDarkPalette))
+}
+
+const mountHeartClickEffect = () => {
+  const scriptSrc = '/heart.js'
+  if (document.querySelector(`script[src='${scriptSrc}']`)) return
+
+  const script = document.createElement('script')
+  script.src = scriptSrc
+  script.defer = true
+  document.body.appendChild(script)
+}
+
+// 旧版本遗留的登录态，已无用途
 localStorage.removeItem('token')
 localStorage.removeItem('user')
 
+applySiteMeta()
+
 const app = createApp(App)
-app.use(createPinia())
 app.use(router)
-app.use(ElementPlus, { locale: zhCn })
 app.mount('#app')
+
+mountHeartClickEffect()
+
+if ('requestIdleCallback' in window) {
+  window.requestIdleCallback(() => preloadAboutPage())
+} else {
+  window.setTimeout(() => preloadAboutPage(), 500)
+}

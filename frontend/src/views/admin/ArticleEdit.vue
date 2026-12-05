@@ -40,8 +40,7 @@
           <div class="cover-upload">
             <el-upload
               class="avatar-uploader"
-              action="/api/upload/image"
-              :headers="uploadHeaders"
+              :http-request="handleUploadRequest"
               :show-file-list="false"
               :on-success="handleUploadSuccess"
               :before-upload="beforeUpload"
@@ -77,11 +76,11 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, computed } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useArticleStore } from '@/store/article'
-import { useAuthStore } from '@/store/auth'
 import { saveArticle, updateArticle, getArticleById } from '@/api/article'
+import { uploadImage } from '@/api/upload'
 import { ElMessage } from 'element-plus'
 import { Plus, Check } from '@element-plus/icons-vue'
 import { MdEditor } from 'md-editor-v3'
@@ -89,13 +88,8 @@ import { MdEditor } from 'md-editor-v3'
 const route = useRoute()
 const router = useRouter()
 const articleStore = useArticleStore()
-const authStore = useAuthStore()
 const formRef = ref(null)
 const submitting = ref(false)
-
-const uploadHeaders = computed(() => ({
-  Authorization: `Bearer ${authStore.token}`
-}))
 
 const toolbars = [
   'bold', 'italic', 'underline', 'strikeThrough', '-',
@@ -127,6 +121,17 @@ const form = reactive({
 const rules = {
   title: [{ required: true, message: '请输入标题', trigger: 'blur' }],
   content: [{ required: true, message: '请输入内容', trigger: 'blur' }]
+}
+
+// 拦截 el-upload 的默认请求，改成本地压缩并直接回调成功
+async function handleUploadRequest(options) {
+  const res = await uploadImage(options.file)
+  if (res.code === 200) {
+    options.onSuccess(res)
+  } else {
+    options.onError(new Error(res.message))
+    ElMessage.error(res.message)
+  }
 }
 
 function handleUploadSuccess(response) {

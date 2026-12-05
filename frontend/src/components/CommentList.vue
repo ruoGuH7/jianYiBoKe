@@ -7,11 +7,9 @@
       </h3>
     </div>
 
-    <div v-if="authStore.isLoggedIn" class="comment-form">
+    <div class="comment-form">
       <div class="form-row">
-        <div class="form-avatar">
-          {{ (authStore.user?.nickname || authStore.user?.username || '?')[0] }}
-        </div>
+        <div class="form-avatar">游</div>
         <div class="form-input-wrap">
           <el-input
             v-model="commentContent"
@@ -32,13 +30,7 @@
       </div>
     </div>
 
-    <div v-else class="login-tip">
-      <div class="tip-icon">
-        <el-icon><ChatLineSquare /></el-icon>
-      </div>
-      <p>登录后才能发表评论</p>
-      <el-button type="primary" round @click="$router.push('/login')">立即登录</el-button>
-    </div>
+    <div class="guest-tip">免登录模式：评论以「游客」身份保存在当前浏览器</div>
 
     <div v-if="comments.length === 0" class="no-comments">
       <div class="empty-icon">
@@ -66,10 +58,9 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useAuthStore } from '@/store/auth'
 import { addComment } from '@/api/comment'
 import { ElMessage } from 'element-plus'
-import { ChatDotRound, ChatLineSquare, ChatDotSquare } from '@element-plus/icons-vue'
+import { ChatDotRound, ChatDotSquare } from '@element-plus/icons-vue'
 
 const props = defineProps({
   comments: { type: Array, default: () => [] },
@@ -77,7 +68,6 @@ const props = defineProps({
 })
 const emit = defineEmits(['refresh'])
 
-const authStore = useAuthStore()
 const commentContent = ref('')
 const submitting = ref(false)
 
@@ -186,23 +176,16 @@ function formatTime(time) {
   color: #b0b8c6;
 }
 
-/* Login tip */
-.login-tip {
-  text-align: center;
-  padding: 32px;
-  background: linear-gradient(135deg, #f8fafc, #f0f4ff);
-  border-radius: 12px;
+/* Guest tip */
+.guest-tip {
   margin-bottom: 24px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
   border: 1px dashed #dce3ed;
-}
-.tip-icon {
-  font-size: 32px;
-  color: #c0c8d4;
-  margin-bottom: 8px;
-}
-.login-tip p {
   color: #909399;
-  margin-bottom: 12px;
+  font-size: 12px;
+  text-align: center;
 }
 
 /* No comments */

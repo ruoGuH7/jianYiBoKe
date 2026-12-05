@@ -1,1 +1,0 @@
-import{r as e}from"./index-CSyh9TNM.js";function t(){return e.get(`/api/tags`)}function n(t){return e.post(`/api/tags`,t)}function r(t,n){return e.put(`/api/tags/${t}`,n)}function i(t){return e.delete(`/api/tags/${t}`)}export{r as i,t as n,n as r,i as t};

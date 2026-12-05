@@ -1,25 +1,17 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/store/auth'
-
-
+import { createRouter, createWebHashHistory } from 'vue-router'
 
 const routes = [
   {
     path: '/',
     component: () => import('@/layouts/PublicLayout.vue'),
     children: [
-      // { path: '', name: 'Home', component: () => import('@/views/HomeView.vue'), meta: { requiresAuth: true } },
-      // { path: 'article/:id', name: 'ArticleDetail', component: () => import('@/views/ArticleDetail.vue'), meta: { requiresAuth: true } },
-      { path: '', name: 'Home', component: () => import('@/views/HomeView.vue')},
-      { path: 'article/:id', name: 'ArticleDetail', component: () => import('@/views/ArticleDetail.vue') },
-      { path: 'login', name: 'Login', component: () => import('@/views/LoginView.vue') },
-      { path: 'register', name: 'Register', component: () => import('@/views/RegisterView.vue') }
+      { path: '', name: 'Home', component: () => import('@/views/HomeView.vue') },
+      { path: 'article/:id', name: 'ArticleDetail', component: () => import('@/views/ArticleDetail.vue') }
     ]
   },
   {
     path: '/admin',
     component: () => import('@/layouts/AdminLayout.vue'),
-    meta: { requiresAuth: true },
     children: [
       { path: '', name: 'Dashboard', component: () => import('@/views/admin/Dashboard.vue'), meta: { title: '仪表盘' } },
       { path: 'articles', name: 'ArticleManage', component: () => import('@/views/admin/ArticleManage.vue'), meta: { title: '文章管理' } },
@@ -33,17 +25,9 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  // hash 模式：静态文件放到任意目录、甚至直接双击 dist/index.html 都能正常路由
+  history: createWebHashHistory(),
   routes
-})
-
-router.beforeEach((to, from, next) => {
-  const authStore = useAuthStore()
-  if (to.meta.requiresAuth && !authStore.isLoggedIn) {
-    next({ name: 'Login', query: { redirect: to.fullPath } })
-  } else {
-    next()
-  }
 })
 
 export default router

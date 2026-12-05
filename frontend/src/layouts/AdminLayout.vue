@@ -12,16 +12,6 @@
         </div>
       </div>
 
-      <div class="sidebar-user" v-if="authStore.user">
-        <div class="user-avatar-circle">
-          {{ (authStore.user?.nickname || authStore.user?.username || '?')[0] }}
-        </div>
-        <div class="user-info-text">
-          <span class="user-name">{{ authStore.user?.nickname || authStore.user?.username }}</span>
-          <span class="user-role">管理员</span>
-        </div>
-      </div>
-
       <el-menu
         :default-active="route.path"
         router
@@ -82,10 +72,7 @@
           </el-breadcrumb>
         </div>
         <div class="header-right">
-          <span class="header-welcome">欢迎回来，{{ authStore.user?.nickname || authStore.user?.username }}</span>
-          <el-button class="btn-logout-admin" size="small" @click="handleLogout">
-            <el-icon><SwitchButton /></el-icon> 退出
-          </el-button>
+          <span class="header-welcome">本地管理模式 · 数据保存在当前浏览器</span>
         </div>
       </el-header>
       <el-main class="admin-main">
@@ -97,25 +84,13 @@
 
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
-import { useAuthStore } from '@/store/auth'
-import { ElMessageBox } from 'element-plus'
-import { HomeFilled, SwitchButton } from '@element-plus/icons-vue'
+import { HomeFilled } from '@element-plus/icons-vue'
 
 const route = useRoute()
 const router = useRouter()
-const authStore = useAuthStore()
 
 function goHome() {
   router.push('/')
-}
-
-function handleLogout() {
-  ElMessageBox.confirm('确认退出登录吗？', '提示', { type: 'warning' })
-    .then(() => {
-      authStore.logout()
-      router.push('/login')
-    })
-    .catch(() => {})
 }
 </script>
 
@@ -173,42 +148,6 @@ function handleLogout() {
   margin: 0;
   letter-spacing: 2px;
   text-transform: uppercase;
-}
-
-/* User area */
-.sidebar-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 20px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.user-avatar-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #409eff, #a855f7);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
-  flex-shrink: 0;
-}
-.user-info-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.user-name {
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-}
-.user-role {
-  color: rgba(255,255,255,0.4);
-  font-size: 11px;
 }
 
 /* Menu */
@@ -299,21 +238,6 @@ function handleLogout() {
   color: #909399;
   font-size: 13px;
 }
-.btn-logout-admin {
-  border-radius: 8px;
-  color: #909399;
-  border: 1px solid #e4e7ed;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: all 0.3s;
-}
-.btn-logout-admin:hover {
-  color: #f56c6c;
-  border-color: #f56c6c;
-  background: rgba(245,108,108,0.04);
-}
-
 /* --- Main --- */
 .admin-main {
   background: #f0f2f5;

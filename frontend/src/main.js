@@ -27,7 +27,7 @@ const applySiteMeta = () => {
 }
 
 const mountHeartClickEffect = () => {
-  const scriptSrc = '/heart.js'
+  const scriptSrc = `${import.meta.env.BASE_URL}heart.js`
   if (document.querySelector(`script[src='${scriptSrc}']`)) return
 
   const script = document.createElement('script')

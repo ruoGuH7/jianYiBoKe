@@ -1,11 +1,9 @@
 ﻿/* src/style.css */
-@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --font-sans: "PingFang SC", "Microsoft YaHei", sans-serif;
-}
+/* 使用 Tailwind CSS 3：产物是普通 CSS，不依赖 @layer / oklch / color-mix，
+   微信内置浏览器与安卓老 WebView（Chromium < 99）也能正常渲染。 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: aliceblue;
@@ -35,13 +33,13 @@ html.special-light-palette:not(.dark) .bg-white\/60,
 html.special-light-palette:not(.dark) .bg-white\/50,
 html.special-light-palette:not(.dark) .bg-white\/40,
 html.special-light-palette:not(.dark) .bg-white {
-  background-color: color-mix(in srgb, var(--light-surface) 88%, white 12%) !important;
+  background-color: #EDF9F0 !important;
 }
 
 html.special-light-palette:not(.dark) .text-gray-500,
 html.special-light-palette:not(.dark) .text-gray-600,
 html.special-light-palette:not(.dark) .text-gray-700 {
-  color: color-mix(in srgb, var(--light-text) 82%, #000 18%) !important;
+  color: #425542 !important;
 }
 
 html.special-light-palette:not(.dark) .text-blue-500,
@@ -52,7 +50,7 @@ html.special-light-palette:not(.dark) .text-blue-600 {
 html.special-light-palette:not(.dark) .border-white\/40,
 html.special-light-palette:not(.dark) .border-white\/20,
 html.special-light-palette:not(.dark) .border-gray-200 {
-  border-color: color-mix(in srgb, var(--light-surface-strong) 58%, white 42%) !important;
+  border-color: #C4DCC7 !important;
 }
 
 html.special-light-palette:not(.dark) .bg-blue-600,
@@ -77,7 +75,7 @@ html.dark.special-dark-palette .dark\:bg-\[\#1a1a1a\] {
 }
 
 html.dark.special-dark-palette .dark\:bg-\[\#424242\]\/80 {
-  background-color: color-mix(in srgb, #28314E 88%, #658AE4 12%) !important;
+  background-color: #2F3C60 !important;
 }
 
 html.dark.special-dark-palette [class*="dark:bg-gray-900"] {
@@ -85,14 +83,14 @@ html.dark.special-dark-palette [class*="dark:bg-gray-900"] {
 }
 
 html.dark.special-dark-palette [class*="dark:bg-gray-800/"] {
-  background-color: color-mix(in srgb, var(--dark-surface) 82%, transparent) !important;
+  background-color: rgba(51, 64, 105, 0.82) !important;
 }
 
 html.dark.special-dark-palette .dark\:text-white,
 html.dark.special-dark-palette [class*="dark:text-gray-2"],
 html.dark.special-dark-palette [class*="dark:text-gray-3"],
 html.dark.special-dark-palette [class*="dark:text-gray-4"] {
-  color: color-mix(in srgb, var(--dark-highlight) 86%, white 14%) !important;
+  color: #AEFEF1 !important;
 }
 
 html.dark.special-dark-palette .text-blue-500,
@@ -104,7 +102,7 @@ html.dark.special-dark-palette .dark\:text-blue-400 {
 html.dark.special-dark-palette .dark\:border-gray-700,
 html.dark.special-dark-palette .dark\:border-gray-700\/40,
 html.dark.special-dark-palette .dark\:border-gray-800 {
-  border-color: color-mix(in srgb, var(--dark-accent) 55%, #28314E 45%) !important;
+  border-color: #4A62A1 !important;
 }
 
 /* 跳转框背景色 */

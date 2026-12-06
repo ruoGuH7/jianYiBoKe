@@ -16,7 +16,7 @@
 
     <article
       v-else-if="article"
-      class="rounded-[2.5rem] bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl border border-white/40 dark:border-gray-700/40 p-6 md:p-10 shadow-[0_16px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+      class="rounded-[1.75rem] sm:rounded-[2.5rem] bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl border border-white/40 dark:border-gray-700/40 p-4 sm:p-6 md:p-10 shadow-[0_16px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
     >
       <div class="flex items-center justify-between gap-4 mb-6">
         <router-link to="/articles" class="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors">
@@ -27,11 +27,11 @@
         </span>
       </div>
 
-      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight dark:text-white">
+      <h1 class="text-2xl sm:text-3xl md:text-5xl font-extrabold leading-tight tracking-tight dark:text-white">
         {{ article.title }}
       </h1>
 
-      <p v-if="article.summary" class="mt-4 text-base md:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+      <p v-if="article.summary" class="mt-3 md:mt-4 text-base md:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
         {{ article.summary }}
       </p>
 
@@ -44,8 +44,8 @@
         <span>{{ article.viewCount || 0 }} 阅读</span>
       </div>
 
-      <div v-if="article.coverImage" class="mt-8 overflow-hidden rounded-[2rem] border border-white/40 dark:border-gray-700/40">
-        <img :src="article.coverImage" :alt="article.title" class="w-full max-h-[420px] object-cover" />
+      <div v-if="article.coverImage" class="mt-6 md:mt-8 overflow-hidden rounded-[1.25rem] sm:rounded-[2rem] border border-white/40 dark:border-gray-700/40">
+        <img :src="article.coverImage" :alt="article.title" class="w-full max-h-[240px] md:max-h-[420px] object-cover" />
       </div>
 
       <div ref="contentEl" class="article-content mt-10" v-html="renderedContent"></div>
@@ -61,7 +61,7 @@
         </router-link>
       </div>
 
-      <div class="mt-12 pt-6 border-t border-gray-200/70 dark:border-gray-700/60 flex items-center justify-between gap-4 text-sm">
+      <div class="mt-12 pt-6 border-t border-gray-200/70 dark:border-gray-700/60 flex flex-wrap items-center justify-between gap-3 text-sm">
         <router-link to="/articles" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors">
           ← 返回文章列表
         </router-link>
@@ -149,6 +149,11 @@ function decorateTables() {
     const isIndex = !!head && head.textContent.trim() === '#'
     const isLead = firstCells.length > 0 && maxLen <= 8
     table.classList.toggle('table-tight', isIndex || isLead)
+
+    // 手机端：两到三列的表格收进屏幕宽度，更多列仍保留横向滚动
+    const firstRow = table.querySelector('thead tr') || table.querySelector('tr')
+    const colCount = firstRow ? firstRow.children.length : 0
+    table.classList.toggle('table-narrow', colCount > 0 && colCount <= 3)
   })
 }
 

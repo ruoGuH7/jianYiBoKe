@@ -434,3 +434,80 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- 手机端正文适配 ---------- */
+/* 390px 屏幕上正文可用宽度只有 ~310px，桌面字号与表格宽度会让阅读变得拥挤 */
+@media (max-width: 640px) {
+  .article-content {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .article-content h1 {
+    font-size: 1.35rem;
+    margin: 1.8rem 0 0.8rem;
+  }
+
+  .article-content h2 {
+    font-size: 1.18rem;
+    margin: 2.1rem 0 0.8rem;
+  }
+
+  .article-content h3 {
+    font-size: 1.05rem;
+    margin: 1.6rem 0 0.6rem;
+  }
+
+  .article-content h4 {
+    font-size: 0.98rem;
+    margin: 1.3rem 0 0.5rem;
+  }
+
+  .article-content pre {
+    font-size: 12.5px;
+    line-height: 1.7;
+    padding: 0.85rem 0.9rem;
+    border-radius: 0.85rem;
+    /* 手机上没有横向拖动的必要，长代码行直接折行 */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .article-content blockquote {
+    padding: 0.7rem 0.85rem;
+    margin: 1.1rem 0;
+  }
+
+  .article-content ul,
+  .article-content ol {
+    padding-left: 1.15rem;
+  }
+
+  .article-content img {
+    border-radius: 0.75rem;
+    margin: 1rem auto;
+  }
+
+  /* 列数少的表格（两列：名称 + 说明）收进屏幕，不再需要横向拖动 */
+  .article-content table.table-narrow {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .article-content table.table-narrow th {
+    white-space: normal;
+  }
+
+  .article-content th,
+  .article-content td {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .table-scroll {
+    margin: 1.1rem 0;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+

@@ -16,7 +16,7 @@
           v-for="post in visibleArticles"
           :key="post.id"
           :to="`/article/${post.id}`"
-          class="flex flex-col md:flex-row gap-4 md:gap-6 p-4 md:p-6 bg-white/40 dark:bg-gray-800/40 backdrop-blur-md rounded-3xl md:rounded-[2.5rem] border border-white/20 hover:bg-white/60 dark:hover:bg-gray-700/50 transition-all group"
+          class="flex flex-col md:flex-row gap-4 md:gap-6 p-4 md:p-6 bg-white/40 dark:bg-gray-800/40 backdrop-blur-md rounded-2xl md:rounded-[2.5rem] border border-white/20 hover:bg-white/60 dark:hover:bg-gray-700/50 transition-all group"
         >
           <div class="w-full md:w-48 h-32 shrink-0 overflow-hidden rounded-2xl bg-slate-200/60 dark:bg-gray-700/60">
             <img

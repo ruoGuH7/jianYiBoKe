@@ -47,8 +47,18 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* 组件内部用的是 em + 绝对定位（size=2 → 180em × 70em = 120 × 47px），
+   宿主元素必须有同样尺寸，否则按钮会以 0 宽为基准向右溢出屏幕 */
 .theme-toggle {
   position: relative;
-  left: -45px;
+  width: 120px;
+  height: 47px;
+}
+
+/* 桌面端右侧留白较多，向左收一点更居中；手机端不收，避免贴边被裁 */
+@media (min-width: 768px) {
+  .theme-toggle {
+    left: -45px;
+  }
 }
 </style>

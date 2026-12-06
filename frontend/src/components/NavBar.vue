@@ -1,7 +1,7 @@
 ﻿<template>
   <nav
     ref="navRef"
-    class="fixed top-0 left-0 right-0 z-50 h-[116px] md:h-[76px] px-4 md:px-8 py-3 md:py-4 backdrop-blur-md bg-white/70 dark:bg-[#424242]/80 transition-colors duration-500"
+    class="fixed top-0 left-0 right-0 z-50 h-[120px] md:h-[76px] px-4 md:px-8 py-3 md:py-4 backdrop-blur-md bg-white/70 dark:bg-[#424242]/80 transition-colors duration-500"
   >
     <div class="relative h-full">
       <div class="flex items-center justify-between md:h-full">
@@ -39,7 +39,7 @@
             :key="`mobile-${link.name}`"
             :href="link.url"
             @click.prevent="handleNavClick(link.url)"
-            class="shrink-0 px-3 py-1.5 text-sm rounded-lg bg-white/60 dark:bg-white/10 dark:text-gray-200"
+            class="shrink-0 px-3.5 py-2 text-sm rounded-lg bg-white/60 dark:bg-white/10 dark:text-gray-200"
             :class="isActive(link.url) ? 'font-semibold ring-1 ring-black/10 dark:ring-white/25' : ''"
           >
             {{ link.name }}
